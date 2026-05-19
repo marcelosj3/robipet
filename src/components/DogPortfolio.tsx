@@ -23,7 +23,7 @@ import { useDocumentsForm } from '../hooks/useDocumentsForm';
 import { useConfirmationActions } from '../hooks/useConfirmationActions';
 import { useModalHandlers } from '../hooks/useModalHandlers';
 import { getModalProps } from '../utils/modalConfigs';
-import { getSizeText, getVaccineStatusColor, getVaccineStatusBadgeData, formatDate } from '../utils/petUtils';
+import { getSizeText, getVaccineStatusColor, getVaccineStatusBadgeData, formatCalendarDate } from '../utils/petUtils';
 import { useSettings } from '../hooks/useSettings';
 import { calculateHumanYears } from './PetList/helpers';
 
@@ -287,8 +287,8 @@ export default function DogPortfolio() {
     );
   };
 
-  // Localized date formatter
-  const formatDateLocalized = (dateString: string) => formatDate(dateString, locale, getDateFormat());
+  // Localized date formatter using formatCalendarDate to prevent timezone shifting
+  const formatDateLocalized = (dateString: string) => formatCalendarDate(dateString, locale, getDateFormat());
 
   // Extract portfolio data
   const { dog_info, vaccines, weight_history } = portfolio || { dog_info: null, vaccines: [], weight_history: [] };

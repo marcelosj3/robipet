@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useSettings } from '../../hooks/useSettings';
-import { formatDateObj } from '../../utils/petUtils';
+import { formatCalendarDate } from '../../utils/petUtils';
 import { petApi } from '../../services/petApi';
 
 interface SearchResult {
@@ -209,9 +209,7 @@ export default function GlobalSearch({ isOpen, onClose }: GlobalSearchProps) {
 
   const formatDate = (dateStr?: string) => {
     if (!dateStr) return '';
-    const d = new Date(dateStr);
-    if (isNaN(d.getTime())) return '';
-    return formatDateObj(d, getDateFormat());
+    return formatCalendarDate(dateStr, locale, getDateFormat());
   };
 
   if (!isOpen) return null;

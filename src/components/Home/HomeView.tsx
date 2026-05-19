@@ -6,7 +6,7 @@ import PendingItemsButton from './PendingItemsButton';
 import PendingItemsModal from './PendingItemsModal';
 import Modal from '../ui/Modal';
 import { useSettings } from '../../hooks/useSettings';
-import { formatDateObj } from '../../utils/petUtils';
+import { formatCalendarDate } from '../../utils/petUtils';
 import { calculateHumanYears } from '../PetList/helpers';
 
 interface HomeViewProps {
@@ -135,10 +135,9 @@ export default function HomeView({ portfolio, onNavigateToSection, t }: HomeView
     return pVaccines + pMeds + pDeworm + pReviews;
   }, [vaccines, medications, dewormings, medical_reviews]);
 
-  // Format date helper
+  // Format date helper using formatCalendarDate to prevent timezone shifting
   const formatDateLocal = (dateString: string) => {
-    const date = new Date(dateString + 'T00:00:00');
-    return formatDateObj(date, getDateFormat());
+    return formatCalendarDate(dateString, 'en', getDateFormat());
   };
 
   // Human years calculation (dogs and cats)
