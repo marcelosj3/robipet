@@ -159,7 +159,8 @@
       "description": "Standardwährung für Kosten und Preise auswählen",
       "eur": "Euro (€)",
       "usd": "US-Dollar ($)",
-      "gbp": "Britisches Pfund (£)"
+      "gbp": "Britisches Pfund (£)",
+      "brl": "Brasilianischer Real (R$)"
     },
     "dateFormat": {
       "title": "Datumsformat",
