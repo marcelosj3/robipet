@@ -56,6 +56,147 @@ export const formatDateShort = (dateString: string, dateFormat: string = 'dmySla
   }
 };
 
+// ==================================================
+// NEW: Calendar Date Functions (for birth_date, vaccine_date, etc.)
+// These use UTC methods to prevent timezone shifting bugs
+// ==================================================
+
+/**
+ * Format a calendar date string (YYYY-MM-DD) for display
+ * Uses UTC parsing to prevent day-shifting bugs across timezones
+ * @param dateString - Date string in YYYY-MM-DD format
+ * @param locale - Locale for error messages (en/es)
+ * @param dateFormat - User's preferred date format
+ */
+export const formatCalendarDate = (
+  dateString: string,
+  locale: string = 'en',
+  dateFormat: string = 'dmySlash'
+): string => {
+  if (!dateString || dateString.trim() === '') {
+    return locale === 'en' ? 'Date not specified' : 'Fecha no especificada';
+  }
+
+  // Parse as UTC to prevent day shifting (add T00:00:00Z to force UTC)
+  const date = new Date(dateString + 'T00:00:00Z');
+  if (isNaN(date.getTime())) {
+    return locale === 'en' ? 'Invalid date' : 'Fecha inválida';
+  }
+
+  // Use UTC methods to prevent timezone shifts
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const year = date.getUTCFullYear();
+
+  switch (dateFormat) {
+    case 'mdySlash': return `${month}/${day}/${year}`;
+    case 'ymdDash': return `${year}-${month}-${day}`;
+    case 'dmyDot': return `${day}.${month}.${year}`;
+    case 'dmySlash':
+    default: return `${day}/${month}/${year}`;
+  }
+};
+
+/**
+ * Get a calendar date string in YYYY-MM-DD format from a Date object
+ * Uses UTC methods to prevent timezone shifting bugs
+ * Replaces the problematic pattern: new Date().toISOString().split('T')[0]
+ * @param date - Date object (defaults to current date)
+ */
+export const getCalendarDateString = (date: Date = new Date()): string => {
+  const year = date.getUTCFullYear();
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+// ==================================================
+// NEW: Timestamp Functions (for created_at, updated_at, etc.)
+// These convert UTC timestamps to user's timezone
+// ==================================================
+
+/**
+ * Format a UTC timestamp for display in user's timezone
+ * @param timestamp - ISO timestamp string (e.g., "2024-05-19T10:30:00Z")
+ * @param timezone - IANA timezone name (e.g., "America/New_York")
+ * @param locale - Locale for formatting (en/es/de)
+ * @param dateFormat - User's preferred date format
+ * @param includeTime - Whether to include time in output
+ */
+export const formatTimestamp = (
+  timestamp: string,
+  timezone: string,
+  locale: string = 'en',
+  dateFormat: string = 'dmySlash',
+  includeTime: boolean = true
+): string => {
+  if (!timestamp || timestamp.trim() === '') {
+    return locale === 'en' ? 'Date not specified' : 'Fecha no especificada';
+  }
+
+  const date = new Date(timestamp);
+  if (isNaN(date.getTime())) {
+    return locale === 'en' ? 'Invalid date' : 'Fecha inválida';
+  }
+
+  try {
+    // Use Intl.DateTimeFormat to convert to user's timezone
+    const options: Intl.DateTimeFormatOptions = {
+      timeZone: timezone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      ...(includeTime && {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      })
+    };
+
+    const formatter = new Intl.DateTimeFormat('en-CA', options); // Use en-CA for consistent YYYY-MM-DD format
+    const parts = formatter.formatToParts(date);
+
+    // Extract date parts
+    const year = parts.find(p => p.type === 'year')?.value || '';
+    const month = parts.find(p => p.type === 'month')?.value || '';
+    const day = parts.find(p => p.type === 'day')?.value || '';
+    const hour = parts.find(p => p.type === 'hour')?.value || '';
+    const minute = parts.find(p => p.type === 'minute')?.value || '';
+
+    // Format date according to user preference
+    let formattedDate = '';
+    switch (dateFormat) {
+      case 'mdySlash':
+        formattedDate = `${month}/${day}/${year}`;
+        break;
+      case 'ymdDash':
+        formattedDate = `${year}-${month}-${day}`;
+        break;
+      case 'dmyDot':
+        formattedDate = `${day}.${month}.${year}`;
+        break;
+      case 'dmySlash':
+      default:
+        formattedDate = `${day}/${month}/${year}`;
+        break;
+    }
+
+    // Add time if requested
+    if (includeTime && hour && minute) {
+      formattedDate += ` ${hour}:${minute}`;
+    }
+
+    return formattedDate;
+  } catch (error) {
+    console.warn('Error formatting timestamp with timezone:', error);
+    // Fallback to simple formatting without timezone conversion
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+  }
+};
+
 // Size text conversion
 export const getSizeText = (size: string, t?: (key: string) => string) => {
   if (!t) {

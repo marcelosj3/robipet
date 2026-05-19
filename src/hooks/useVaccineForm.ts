@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { petApi } from '../services/petApi';
+import { getCalendarDateString } from '../utils/petUtils';
 
 export interface VaccineFormData {
   vaccine_name: string;
@@ -21,7 +22,7 @@ export function useVaccineForm(
   const [editingVaccine, setEditingVaccine] = useState<any>(null);
   const [vaccineForm, setVaccineForm] = useState<VaccineFormData>({
     vaccine_name: '',
-    vaccine_date: new Date().toISOString().split('T')[0],
+    vaccine_date: getCalendarDateString(),
     veterinarian: '',
     notes: '',
     status: 'pending'
@@ -32,7 +33,7 @@ export function useVaccineForm(
   const handleAddVaccine = useCallback(() => {
     setVaccineForm({
       vaccine_name: '',
-      vaccine_date: new Date().toISOString().split('T')[0],
+      vaccine_date: getCalendarDateString(),
       veterinarian: '',
       notes: '',
       status: 'pending'
@@ -110,7 +111,7 @@ export function useVaccineForm(
     setLinkedDocumentIds([]);
     setVaccineForm({
       vaccine_name: '',
-      vaccine_date: new Date().toISOString().split('T')[0],
+      vaccine_date: getCalendarDateString(),
       veterinarian: '',
       notes: '',
       status: 'pending'

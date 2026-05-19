@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { petApi } from '../services/petApi';
-import { addWeightRecord } from '../utils/petUtils';
+import { addWeightRecord, getCalendarDateString } from '../utils/petUtils';
 import { useSettings } from './useSettings';
 
 export interface DewormingFormData {
@@ -28,7 +28,7 @@ export function useDewormingForm(
   const [editingDeworming, setEditingDeworming] = useState<any>(null);
   const [dewormingForm, setDewormingForm] = useState<DewormingFormData>({
     product_name: '',
-    treatment_date: new Date().toISOString().split('T')[0],
+    treatment_date: getCalendarDateString(),
     next_treatment_date: '',
     weight_at_treatment: '',
     veterinarian: '',
@@ -44,7 +44,7 @@ export function useDewormingForm(
       : '';
     setDewormingForm({
       product_name: '',
-      treatment_date: new Date().toISOString().split('T')[0],
+      treatment_date: getCalendarDateString(),
       next_treatment_date: '',
       weight_at_treatment: displayWeight,
       veterinarian: '',
@@ -149,7 +149,7 @@ export function useDewormingForm(
     setLinkedDocumentIds([]);
     setDewormingForm({
       product_name: '',
-      treatment_date: new Date().toISOString().split('T')[0],
+      treatment_date: getCalendarDateString(),
       next_treatment_date: '',
       weight_at_treatment: '',
       veterinarian: '',

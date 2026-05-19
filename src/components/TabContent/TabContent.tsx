@@ -17,7 +17,7 @@ import NotificationBadge from '../Visuals/NotificationBadge';
 import DashboardSummary from '../Dashboard/DashboardSummary';
 import MedicalTimeline from '../Timeline/MedicalTimeline';
 import type { DogPortfolio } from '../../types/Pet';
-import { formatDate, getVaccineStatusBadgeData, getSpeciesEmoji } from '../../utils/petUtils';
+import { formatCalendarDate, getVaccineStatusBadgeData, getSpeciesEmoji } from '../../utils/petUtils';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useSettings } from '../../hooks/useSettings';
 
@@ -126,8 +126,8 @@ export default function TabContent(props: TabContentProps) {
   const dewormings = portfolio?.dewormings || [];
   const medicalReviews = portfolio?.medical_reviews || [];
 
-  // Create localized formatDate function
-  const formatDateLocalized = (dateString: string) => formatDate(dateString, locale, getDateFormat());
+  // Create localized formatDate function using formatCalendarDate to prevent timezone shifting
+  const formatDateLocalized = (dateString: string) => formatCalendarDate(dateString, locale, getDateFormat());
   const documents = portfolio?.documents || [];
   
   const pendingVaccines = getPendingCount(vaccines, 'vaccines');

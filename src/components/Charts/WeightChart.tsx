@@ -10,7 +10,7 @@ import {
 } from 'recharts';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useSettings } from '../../hooks/useSettings';
-import { formatDateObj, formatDateShort } from '../../utils/petUtils';
+import { formatCalendarDate } from '../../utils/petUtils';
 
 interface WeightRecord {
   id: number;
@@ -36,13 +36,18 @@ export default function WeightChart({ weightHistory, currentWeight }: WeightChar
   const { getDateFormat, getWeightUnitLabel, formatWeight } = useSettings();
 
   const chartData: ChartDataPoint[] = [...weightHistory]
-    .sort((a, b) => new Date(a.measurement_date).getTime() - new Date(b.measurement_date).getTime())
-    .map((record) => ({
-      date: record.measurement_date,
-      displayDate: formatDateShort(record.measurement_date, getDateFormat()),
-      weight: parseFloat(formatWeight(record.weight_kg)),
-      fullDate: formatDateObj(new Date(record.measurement_date), getDateFormat())
-    }));
+    .sort((a, b) => new Date(a.measurement_date + 'T00:00:00Z').getTime() - new Date(b.measurement_date + 'T00:00:00Z').getTime())
+    .map((record) => {
+      const fullDate = formatCalendarDate(record.measurement_date, locale, getDateFormat());
+      // Extract short date (DD/MM or MM/DD without year) from full date
+      const displayDate = fullDate.split('/').slice(0, 2).join('/') || fullDate.split('-').slice(1).join('-') || fullDate.split('.').slice(0, 2).join('.');
+      return {
+        date: record.measurement_date,
+        displayDate,
+        weight: parseFloat(formatWeight(record.weight_kg)),
+        fullDate
+      };
+    });
 
   const minWeight = Math.min(...chartData.map(d => d.weight));
   const maxWeight = Math.max(...chartData.map(d => d.weight));

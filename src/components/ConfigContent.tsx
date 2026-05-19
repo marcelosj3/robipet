@@ -5,12 +5,13 @@ import { useTranslation } from '../hooks/useTranslation';
 import { useConfigNavigation } from '../hooks/useConfigNavigation.ts';
 import { useToast } from '../hooks/useToast';
 import { useSettings } from '../hooks/useSettings';
+import { getCalendarDateString } from '../utils/petUtils';
 
 export default function ConfigContent() {
   const { t, locale, changeLanguage, loading } = useTranslation();
   const { currentSection, handleSectionChange } = useConfigNavigation();
   const { toast, showToast, hideToast } = useToast();
-  const { settings, updateSetting, getCurrencyIcon } = useSettings();
+  const { settings, updateSetting, getCurrencyIcon, getTimezone } = useSettings();
 
   const sections = [
     { id: 'general', icon: 'mdi:cog', label: t('config.general') },
@@ -47,7 +48,7 @@ export default function ConfigContent() {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `database_backup_${new Date().toISOString().split('T')[0]}.sqlite`;
+      a.download = `database_backup_${getCalendarDateString()}.sqlite`;
       document.body.appendChild(a);
       a.click();
       window.URL.revokeObjectURL(url);
@@ -375,6 +376,100 @@ export default function ConfigContent() {
           </select>
           <Icon icon="mdi:calendar-outline" className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400" />
           <Icon icon="mdi:chevron-down" className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" />
+        </div>
+      </div>
+
+      {/* Timezone Configuration */}
+      <div className="bg-slate-800/30 rounded-xl border border-slate-700/50 p-4">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center">
+            <Icon icon="mdi:earth" className="w-5 h-5 text-white" />
+          </div>
+          <div>
+            <h3 className="font-semibold text-white">{t('config.timezone.title')}</h3>
+            <p className="text-slate-400 text-sm">{t('config.timezone.description')}</p>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          {/* Auto-detect button */}
+          <div
+            className={`relative cursor-pointer border rounded-xl p-3 transition-all duration-200 ${
+              (settings.timezone || 'auto') === 'auto'
+                ? 'bg-blue-500/20 border-blue-500/50'
+                : 'bg-slate-800/50 border-slate-700 hover:border-slate-600'
+            }`}
+            onClick={() => updateSetting('timezone', 'auto')}
+          >
+            <div className="flex items-center gap-3">
+              <Icon icon="mdi:web" className="w-5 h-5 text-blue-400" />
+              <div>
+                <div className="text-white font-medium">{t('config.timezone.auto')}</div>
+                <div className="text-slate-400 text-sm">
+                  {t('config.timezone.detected')}: {getTimezone()}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Timezone dropdown */}
+          <div className="relative">
+            <select
+              className="w-full pl-10 pr-4 py-3 border border-slate-700 rounded-xl bg-slate-800/50 text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 appearance-none cursor-pointer"
+              value={settings.timezone || 'auto'}
+              onChange={(e) => updateSetting('timezone', e.target.value)}
+            >
+              <option value="auto">{t('config.timezone.auto')}</option>
+
+              <optgroup label={t('config.timezone.regions.americas')}>
+                <option value="America/New_York">New York (UTC-5/-4)</option>
+                <option value="America/Chicago">Chicago (UTC-6/-5)</option>
+                <option value="America/Denver">Denver (UTC-7/-6)</option>
+                <option value="America/Los_Angeles">Los Angeles (UTC-8/-7)</option>
+                <option value="America/Anchorage">Anchorage (UTC-9/-8)</option>
+                <option value="America/Mexico_City">Mexico City (UTC-6/-5)</option>
+                <option value="America/Sao_Paulo">São Paulo (UTC-3)</option>
+                <option value="America/Buenos_Aires">Buenos Aires (UTC-3)</option>
+              </optgroup>
+
+              <optgroup label={t('config.timezone.regions.europe')}>
+                <option value="Europe/London">London (UTC+0/+1)</option>
+                <option value="Europe/Paris">Paris (UTC+1/+2)</option>
+                <option value="Europe/Berlin">Berlin (UTC+1/+2)</option>
+                <option value="Europe/Madrid">Madrid (UTC+1/+2)</option>
+                <option value="Europe/Rome">Rome (UTC+1/+2)</option>
+                <option value="Europe/Athens">Athens (UTC+2/+3)</option>
+                <option value="Europe/Moscow">Moscow (UTC+3)</option>
+              </optgroup>
+
+              <optgroup label={t('config.timezone.regions.asia')}>
+                <option value="Asia/Dubai">Dubai (UTC+4)</option>
+                <option value="Asia/Kolkata">Kolkata (UTC+5:30)</option>
+                <option value="Asia/Shanghai">Shanghai (UTC+8)</option>
+                <option value="Asia/Tokyo">Tokyo (UTC+9)</option>
+                <option value="Asia/Seoul">Seoul (UTC+9)</option>
+                <option value="Asia/Singapore">Singapore (UTC+8)</option>
+              </optgroup>
+
+              <optgroup label={t('config.timezone.regions.oceania')}>
+                <option value="Australia/Sydney">Sydney (UTC+10/+11)</option>
+                <option value="Australia/Melbourne">Melbourne (UTC+10/+11)</option>
+                <option value="Pacific/Auckland">Auckland (UTC+12/+13)</option>
+              </optgroup>
+
+              <optgroup label={t('config.timezone.regions.other')}>
+                <option value="UTC">UTC (UTC+0)</option>
+              </optgroup>
+            </select>
+            <Icon icon="mdi:earth" className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <Icon icon="mdi:chevron-down" className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" />
+          </div>
+
+          {/* Info message */}
+          <div className="flex items-start gap-2 p-3 bg-blue-500/10 border border-blue-500/30 rounded-lg">
+            <Icon icon="mdi:information-outline" className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-blue-200">{t('config.timezone.info')}</p>
+          </div>
         </div>
       </div>
     </div>

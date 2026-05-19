@@ -2,7 +2,7 @@ import { Icon } from '@iconify/react';
 import AlertCard from './AlertCard';
 import QuickStats from './QuickStats';
 import { useSettings } from '../../hooks/useSettings';
-import { formatDateObj } from '../../utils/petUtils';
+import { formatCalendarDate } from '../../utils/petUtils';
 
 interface Vaccine {
   id: number;
@@ -89,20 +89,18 @@ export default function DashboardSummary({
   // Helper functions
   const isOverdue = (dateStr: string | null | undefined): boolean => {
     if (!dateStr) return false;
-    const date = new Date(dateStr);
+    const date = new Date(dateStr + 'T00:00:00Z'); // Parse as UTC to prevent timezone shifting
     return date < today;
   };
 
   const isUpcoming = (dateStr: string | null | undefined): boolean => {
     if (!dateStr) return false;
-    const date = new Date(dateStr);
+    const date = new Date(dateStr + 'T00:00:00Z'); // Parse as UTC to prevent timezone shifting
     return date >= today && date <= in30Days;
   };
 
   const formatDate = (dateStr: string): string => {
-    const d = new Date(dateStr);
-    if (isNaN(d.getTime())) return dateStr;
-    return formatDateObj(d, getDateFormat());
+    return formatCalendarDate(dateStr, 'en', getDateFormat());
   };
 
   // Generate alerts

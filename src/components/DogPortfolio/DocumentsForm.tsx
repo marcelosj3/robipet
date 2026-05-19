@@ -5,7 +5,7 @@ import ConfirmationModal from '../Visuals/ConfirmationModal';
 import { getModalProps } from '../../utils/modalConfigs';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useSettings } from '../../hooks/useSettings';
-import { formatDateObj } from '../../utils/petUtils';
+import { formatCalendarDate, formatTimestamp } from '../../utils/petUtils';
 
 interface FileWithName {
   file: File;
@@ -93,8 +93,8 @@ export default function DocumentsForm({
   onCancel,
   linkableItems
 }: DocumentsFormProps) {
-  const { t } = useTranslation();
-  const { getDateFormat } = useSettings();
+  const { t, locale } = useTranslation();
+  const { getDateFormat, getTimezone } = useSettings();
   const [isDragging, setIsDragging] = useState(false);
   const [showLinkModal, setShowLinkModal] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -420,7 +420,7 @@ export default function DocumentsForm({
                   })()}
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-slate-300 truncate">{fileData.original_name}</p>
-                    <p className="text-xs text-slate-500">{formatDateObj(new Date(fileData.created_at), getDateFormat())}</p>
+                    <p className="text-xs text-slate-500">{formatTimestamp(fileData.created_at, getTimezone(), locale, getDateFormat(), true)}</p>
                   </div>
                   <input
                     type="text"
@@ -604,7 +604,7 @@ export default function DocumentsForm({
                         <Icon icon="mdi:needle" className="w-4 h-4 text-purple-400 flex-shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm truncate">{v.vaccine_name}</p>
-                          <p className="text-xs text-slate-500">{formatDateObj(new Date(v.vaccine_date + 'T00:00:00'), getDateFormat())}</p>
+                          <p className="text-xs text-slate-500">{formatCalendarDate(v.vaccine_date, locale, getDateFormat())}</p>
                         </div>
                       </button>
                     );
@@ -639,7 +639,7 @@ export default function DocumentsForm({
                         <Icon icon="mdi:pill" className="w-4 h-4 text-blue-400 flex-shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm truncate">{m.medication_name}</p>
-                          <p className="text-xs text-slate-500">{formatDateObj(new Date(m.start_date + 'T00:00:00'), getDateFormat())}</p>
+                          <p className="text-xs text-slate-500">{formatCalendarDate(m.start_date, locale, getDateFormat())}</p>
                         </div>
                       </button>
                     );
@@ -674,7 +674,7 @@ export default function DocumentsForm({
                         <Icon icon="mdi:bug-outline" className="w-4 h-4 text-orange-400 flex-shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm truncate">{d.product_name}</p>
-                          <p className="text-xs text-slate-500">{formatDateObj(new Date(d.treatment_date + 'T00:00:00'), getDateFormat())}</p>
+                          <p className="text-xs text-slate-500">{formatCalendarDate(d.treatment_date, locale, getDateFormat())}</p>
                         </div>
                       </button>
                     );
@@ -709,7 +709,7 @@ export default function DocumentsForm({
                         <Icon icon="mdi:stethoscope" className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm truncate">{r.reason || r.visit_type}</p>
-                          <p className="text-xs text-slate-500">{formatDateObj(new Date(r.visit_date + 'T00:00:00'), getDateFormat())}</p>
+                          <p className="text-xs text-slate-500">{formatCalendarDate(r.visit_date, locale, getDateFormat())}</p>
                         </div>
                       </button>
                     );

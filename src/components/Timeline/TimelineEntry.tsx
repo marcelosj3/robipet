@@ -1,7 +1,7 @@
 import { Icon } from '@iconify/react';
 import { useState } from 'react';
 import { useSettings } from '../../hooks/useSettings';
-import { formatDateObj } from '../../utils/petUtils';
+import { formatCalendarDate } from '../../utils/petUtils';
 
 export type TimelineType = 'vaccine' | 'medication' | 'deworming' | 'medical_review' | 'weight';
 
@@ -68,11 +68,9 @@ export default function TimelineEntry({
   const { getDateFormat } = useSettings();
   const config = typeConfig[type];
 
-  const formatDate = (dateStr: string): string => {
-    const d = new Date(dateStr);
-    if (isNaN(d.getTime())) return dateStr;
-    return formatDateObj(d, getDateFormat());
-  };
+  // Using formatCalendarDate for calendar dates (vaccine_date, treatment_date, etc.)
+  // This prevents timezone shifting bugs
+  const formattedDate = formatCalendarDate(date, 'en', getDateFormat());
 
   const getStatusBadge = () => {
     if (!status) return null;
@@ -117,7 +115,7 @@ export default function TimelineEntry({
 
         <div className="flex items-center gap-2 text-xs text-slate-500">
           <Icon icon="mdi:calendar" className="w-3 h-3" />
-          <span>{formatDate(date)}</span>
+          <span>{formattedDate}</span>
         </div>
 
         {/* Expandable Details */}

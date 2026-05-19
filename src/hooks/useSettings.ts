@@ -74,6 +74,21 @@ export const useSettings = () => {
     return settings.dateFormat || 'dmySlash';
   };
 
+  const getTimezone = (): string => {
+    const settingValue = settings.timezone || 'auto';
+
+    if (settingValue === 'auto') {
+      try {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone;
+      } catch (e) {
+        console.warn('Failed to detect browser timezone, falling back to UTC');
+        return 'UTC';
+      }
+    }
+
+    return settingValue;
+  };
+
   const getWeightUnitLabel = () => {
     return settings.weightUnit === 'lb' ? 'lb' : 'kg';
   };
@@ -88,5 +103,5 @@ export const useSettings = () => {
     return num % 1 === 0 ? num.toString() : num.toFixed(1);
   };
 
-  return { settings, loading, updateSetting, getCurrencySymbol, getCurrencyIcon, getDateFormat, getWeightUnitLabel, formatWeight };
+  return { settings, loading, updateSetting, getCurrencySymbol, getCurrencyIcon, getDateFormat, getTimezone, getWeightUnitLabel, formatWeight };
 };

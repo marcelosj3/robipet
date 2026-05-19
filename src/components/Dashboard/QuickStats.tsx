@@ -1,6 +1,6 @@
 import { Icon } from '@iconify/react';
 import { useSettings } from '../../hooks/useSettings';
-import { formatDateObj } from '../../utils/petUtils';
+import { formatCalendarDate } from '../../utils/petUtils';
 
 interface QuickStatsProps {
   totalVaccines: number;
@@ -26,7 +26,7 @@ export default function QuickStats({
   const { getDateFormat, getWeightUnitLabel, formatWeight } = useSettings();
 
   const formatDate = (dateStr: string): string => {
-    const date = new Date(dateStr);
+    const date = new Date(dateStr + 'T00:00:00Z'); // Parse as UTC to prevent timezone shifting
     const now = new Date();
     const diffDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
 
@@ -34,7 +34,7 @@ export default function QuickStats({
     if (diffDays === 1) return t('dashboard.stats.yesterday');
     if (diffDays < 7) return t('dashboard.stats.daysAgo', { days: diffDays });
     if (diffDays < 30) return t('dashboard.stats.weeksAgo', { weeks: Math.floor(diffDays / 7) });
-    return formatDateObj(date, getDateFormat());
+    return formatCalendarDate(dateStr, 'en', getDateFormat());
   };
 
   const stats = [

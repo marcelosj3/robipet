@@ -199,6 +199,20 @@
       "ymdDash": "AAAA-MM-DD (2024-12-25)",
       "dmyDot": "DD.MM.AAAA (25.12.2024)"
     },
+    "timezone": {
+      "title": "Zona Horaria",
+      "description": "Selecciona tu zona horaria para marcas de tiempo precisas",
+      "auto": "Automático (Detección del Navegador)",
+      "detected": "Detectada",
+      "info": "Las fechas del calendario no se ven afectadas. Esto solo afecta la visualización de las marcas de tiempo de los registros.",
+      "regions": {
+        "americas": "Américas",
+        "europe": "Europa",
+        "asia": "Asia",
+        "oceania": "Oceanía",
+        "other": "Otras"
+      }
+    },
     "errors": {
       "sectionNotFound": "Sección no encontrada",
       "debugMessage": "🚨 Debug desde ConfigContent: currentSection = \"{section}\""
