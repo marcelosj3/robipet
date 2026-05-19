@@ -169,6 +169,20 @@
       "ymdDash": "YYYY-MM-DD (2024-12-25)",
       "dmyDot": "DD.MM.YYYY (25.12.2024)"
     },
+    "timezone": {
+      "title": "Zeitzone",
+      "description": "Wählen Sie Ihre Zeitzone für genaue Zeitstempel",
+      "auto": "Automatisch (Browser-Erkennung)",
+      "detected": "Erkannt",
+      "info": "Kalenderdaten sind nicht betroffen. Dies wirkt sich nur auf die Anzeige von Datensatzzeitstempeln aus.",
+      "regions": {
+        "americas": "Amerika",
+        "europe": "Europa",
+        "asia": "Asien",
+        "oceania": "Ozeanien",
+        "other": "Andere"
+      }
+    },
     "errors": {
       "sectionNotFound": "Abschnitt nicht gefunden",
       "debugMessage": "🚨 Debug from ConfigContent: currentSection = \"{section}\""

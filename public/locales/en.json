@@ -199,6 +199,20 @@
       "ymdDash": "YYYY-MM-DD (2024-12-25)",
       "dmyDot": "DD.MM.YYYY (25.12.2024)"
     },
+    "timezone": {
+      "title": "Timezone",
+      "description": "Select your timezone for accurate timestamps",
+      "auto": "Automatic (Browser Detection)",
+      "detected": "Detected",
+      "info": "Calendar dates are unaffected. This only affects display of record timestamps.",
+      "regions": {
+        "americas": "Americas",
+        "europe": "Europe",
+        "asia": "Asia",
+        "oceania": "Oceania",
+        "other": "Other"
+      }
+    },
     "errors": {
       "sectionNotFound": "Section not found",
       "debugMessage": "🚨 Debug from ConfigContent: currentSection = \"{section}\""
