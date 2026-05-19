@@ -58,6 +58,7 @@ export const useSettings = () => {
     switch (settings.currency) {
       case 'usd': return '$';
       case 'gbp': return '£';
+      case 'brl': return 'R$';
       default: return '€';
     }
   };
@@ -66,6 +67,7 @@ export const useSettings = () => {
     switch (settings.currency) {
       case 'usd': return 'mdi:currency-usd';
       case 'gbp': return 'mdi:currency-gbp';
+      case 'brl': return 'mdi:currency-brl';
       default: return 'mdi:currency-eur';
     }
   };

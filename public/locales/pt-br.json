@@ -185,7 +185,8 @@
       "description": "Selecione a moeda padrão para custos e preços",
       "eur": "Euro (€)",
       "usd": "Dólar Americano ($)",
-      "gbp": "Libra Esterlina (£)"
+      "gbp": "Libra Esterlina (£)",
+      "brl": "Real Brasileiro (R$)"
     },
     "weightUnit": {
       "title": "Unidade de Peso",
