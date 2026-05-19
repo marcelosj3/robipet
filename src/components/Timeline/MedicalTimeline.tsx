@@ -241,8 +241,8 @@ export default function MedicalTimeline({
 
       {/* Timeline */}
       <div className="relative">
-        {/* Center Line */}
-        <div className="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-gradient-to-b from-slate-600 via-slate-700 to-transparent" />
+        {/* Center Line - left-aligned on mobile, centered on desktop */}
+        <div className="absolute left-5 md:left-1/2 md:transform md:-translate-x-1/2 w-0.5 h-full bg-gradient-to-b from-slate-600 via-slate-700 to-transparent" />
 
         {/* Timeline Items */}
         <div className="space-y-6 relative">

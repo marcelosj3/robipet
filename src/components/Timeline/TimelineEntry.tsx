@@ -97,10 +97,10 @@ export default function TimelineEntry({
   };
 
   return (
-    <div className={`flex items-start gap-4 ${isLeft ? 'flex-row' : 'flex-row-reverse'}`}>
+    <div className={`flex items-start gap-4 md:${isLeft ? 'flex-row' : 'flex-row-reverse'}`}>
       {/* Content Card */}
       <div
-        className={`flex-1 ${config.bgColor} ${config.borderColor} border rounded-xl p-4 cursor-pointer transition-all hover:scale-[1.02] ${isLeft ? 'mr-4' : 'ml-4'}`}
+        className={`flex-1 ${config.bgColor} ${config.borderColor} border rounded-xl p-4 cursor-pointer transition-all hover:scale-[1.02] md:${isLeft ? 'mr-4' : 'ml-4'}`}
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <div className="flex items-start justify-between gap-2 mb-2">
@@ -153,8 +153,8 @@ export default function TimelineEntry({
         </div>
       </div>
 
-      {/* Spacer for opposite side */}
-      <div className="flex-1" />
+      {/* Spacer for opposite side - hidden on mobile */}
+      <div className="hidden md:flex flex-1" />
     </div>
   );
 }
