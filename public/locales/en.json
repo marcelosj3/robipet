@@ -183,7 +183,8 @@
       "description": "Select default currency for costs and prices",
       "eur": "Euro (€)",
       "usd": "US Dollar ($)",
-      "gbp": "British Pound (£)"
+      "gbp": "British Pound (£)",
+      "brl": "Brazilian Real (R$)"
     },
     "weightUnit": {
       "title": "Weight Unit",
