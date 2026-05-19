@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-type Locale = 'es' | 'en' | 'de';
+type Locale = 'es' | 'en' | 'de' | 'pt-br';
 type TranslationObject = Record<string, any>;
 
 export const useTranslation = () => {
@@ -11,7 +11,7 @@ export const useTranslation = () => {
   useEffect(() => {
     // Cargar idioma: primero localStorage (rápido), luego BD (fuente de verdad)
     const savedLocale = localStorage.getItem('locale') as Locale;
-    if (savedLocale && (savedLocale === 'es' || savedLocale === 'en' || savedLocale === 'de')) {
+    if (savedLocale && (savedLocale === 'es' || savedLocale === 'en' || savedLocale === 'de' || savedLocale === 'pt-br')) {
       setLocale(savedLocale);
     }
 
@@ -21,7 +21,7 @@ export const useTranslation = () => {
       fetch('/api/settings', { headers: { 'Authorization': `Bearer ${token}` } })
         .then(res => res.ok ? res.json() : null)
         .then(settings => {
-          if (settings?.language && (settings.language === 'es' || settings.language === 'en' || settings.language === 'de')) {
+          if (settings?.language && (settings.language === 'es' || settings.language === 'en' || settings.language === 'de' || settings.language === 'pt-br')) {
             localStorage.setItem('locale', settings.language);
             if (settings.language !== savedLocale) {
               setLocale(settings.language as Locale);
@@ -129,6 +129,7 @@ export const useTranslation = () => {
     loading,
     isSpanish: locale === 'es',
     isEnglish: locale === 'en',
-    isGerman: locale === 'de'
+    isGerman: locale === 'de',
+    isPortuguese: locale === 'pt-br'
   };
 };

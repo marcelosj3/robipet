@@ -152,7 +152,9 @@
       "english": "Englisch",
       "englishDescription": "Englisch - Vereinigte Staaten",
       "german": "Deutsch",
-      "germanDescription": "Deutsch - Deutschland"
+      "germanDescription": "Deutsch - Deutschland",
+      "portuguese": "Portugiesisch",
+      "portugueseDescription": "Português - Brasilien"
     },
     "currency": {
       "title": "Währung",
