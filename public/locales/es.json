@@ -176,7 +176,9 @@
       "english": "English",
       "englishDescription": "English - Estados Unidos",
       "german": "Alemán",
-      "germanDescription": "Alemán - Alemania"
+      "germanDescription": "Alemán - Alemania",
+      "portuguese": "Portugués",
+      "portugueseDescription": "Português - Brasil"
     },
     "currency": {
       "title": "Moneda",

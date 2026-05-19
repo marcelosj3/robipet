@@ -34,7 +34,7 @@ Managing your pet's health shouldn't be complicated. **RobiPet** transforms the 
 - **📊 Weight & Growth Monitoring** - Track your pet's development over time
 - **📄 Document Management** - Store certificates, medical reports, and insurance
 - **🔔 Automated Reminders** - Get notified for upcoming appointments and vaccines *(coming soon)*
-- **🌐 Multi-Language Support** - Available in English, Spanish, and more
+- **🌐 Multi-Language Support** - Available in English 🇺🇸, Spanish 🇪🇸, German 🇩🇪, and Portuguese (Brazil) 🇧🇷
 - **📱 Mobile-First Design** - Perfect on any device, anywhere
 
 ## 🚀 Quick Start
