@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { petApi } from '../services/petApi';
+import { getCalendarDateString } from '../utils/petUtils';
 
 export interface FileWithName {
   file: File;
@@ -49,7 +50,7 @@ export function useDocumentsForm(
   const [documentsForm, setDocumentsForm] = useState<DocumentsFormData>({
     document_name: '',
     document_type: 'certificate',
-    upload_date: new Date().toISOString().split('T')[0],
+    upload_date: getCalendarDateString(),
     file_path: '',
     description: '',
     veterinarian: '',
@@ -67,7 +68,7 @@ export function useDocumentsForm(
     setDocumentsForm({
       document_name: '',
       document_type: 'certificate',
-      upload_date: new Date().toISOString().split('T')[0],
+      upload_date: getCalendarDateString(),
       file_path: '',
       description: '',
       veterinarian: '',
@@ -101,7 +102,7 @@ export function useDocumentsForm(
     setDocumentsForm({
       document_name: document.document_name || '',
       document_type: document.document_type || 'certificate',
-      upload_date: document.upload_date || new Date().toISOString().split('T')[0],
+      upload_date: document.upload_date || getCalendarDateString(),
       file_path: document.file_path || '',
       description: document.description || '',
       veterinarian: document.veterinarian || '',
@@ -290,7 +291,7 @@ export function useDocumentsForm(
     setDocumentsForm({
       document_name: '',
       document_type: 'certificate',
-      upload_date: new Date().toISOString().split('T')[0],
+      upload_date: getCalendarDateString(),
       file_path: '',
       description: '',
       veterinarian: '',

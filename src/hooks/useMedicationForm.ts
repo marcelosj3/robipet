@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { petApi } from '../services/petApi';
+import { getCalendarDateString } from '../utils/petUtils';
 
 export interface MedicationFormData {
   medication_name: string;
@@ -26,7 +27,7 @@ export function useMedicationForm(
     medication_name: '',
     dosage: '',
     frequency_hours: '',
-    start_date: new Date().toISOString().split('T')[0],
+    start_date: getCalendarDateString(),
     end_date: '',
     veterinarian: '',
     notes: '',
@@ -40,7 +41,7 @@ export function useMedicationForm(
       medication_name: '',
       dosage: '',
       frequency_hours: '',
-      start_date: new Date().toISOString().split('T')[0],
+      start_date: getCalendarDateString(),
       end_date: '',
       veterinarian: '',
       notes: '',
@@ -135,7 +136,7 @@ export function useMedicationForm(
       medication_name: '',
       dosage: '',
       frequency_hours: '',
-      start_date: new Date().toISOString().split('T')[0],
+      start_date: getCalendarDateString(),
       end_date: '',
       veterinarian: '',
       notes: '',

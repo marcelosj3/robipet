@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { addWeightRecord } from '../utils/petUtils';
+import { addWeightRecord, getCalendarDateString } from '../utils/petUtils';
 
 // Helper para obtener headers de autenticación con JWT
 const getAuthHeaders = (): HeadersInit => {
@@ -128,7 +128,7 @@ export function useConfirmationActions(
         body: JSON.stringify({
           ...reviewToComplete,
           status: 'completed',
-          visit_date: reviewToComplete.visit_date || new Date().toISOString().split('T')[0]
+          visit_date: reviewToComplete.visit_date || getCalendarDateString()
         })
       });
 

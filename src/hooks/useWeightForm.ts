@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { petApi } from '../services/petApi';
 import { useSettings } from './useSettings';
+import { getCalendarDateString } from '../utils/petUtils';
 
 export interface WeightFormData {
   weight_kg: string;
@@ -22,7 +23,7 @@ export function useWeightForm(
   const [editingWeight, setEditingWeight] = useState<any>(null);
   const [weightForm, setWeightForm] = useState<WeightFormData>({
     weight_kg: '',
-    measurement_date: new Date().toISOString().split('T')[0],
+    measurement_date: getCalendarDateString(),
     notes: ''
   });
   const [savingWeight, setSavingWeight] = useState(false);
@@ -30,7 +31,7 @@ export function useWeightForm(
   const handleAddWeight = useCallback(() => {
     setWeightForm({
       weight_kg: '',
-      measurement_date: new Date().toISOString().split('T')[0],
+      measurement_date: getCalendarDateString(),
       notes: ''
     });
     setEditingWeight(null);
@@ -98,7 +99,7 @@ export function useWeightForm(
     setEditingWeight(null);
     setWeightForm({
       weight_kg: '',
-      measurement_date: new Date().toISOString().split('T')[0],
+      measurement_date: getCalendarDateString(),
       notes: ''
     });
   }, []);
