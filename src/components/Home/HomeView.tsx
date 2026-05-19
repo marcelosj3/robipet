@@ -178,43 +178,52 @@ export default function HomeView({ portfolio, onNavigateToSection, t }: HomeView
       )}
 
       {/* Pet Quick Info */}
-      <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-slate-800/80 to-slate-800/40 rounded-2xl border border-slate-700/50">
-        {dog_info?.photo_url ? (
-          <img
-            src={dog_info.photo_url}
-            alt={dog_info.name}
-            className="w-16 h-16 rounded-2xl object-cover ring-2 ring-slate-600"
-          />
-        ) : (
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center ring-2 ring-slate-600">
-            <Icon icon="mdi:paw" className="w-8 h-8 text-white" />
-          </div>
-        )}
-        <div className="flex-1 min-w-0">
-          <h2 className="text-xl font-bold text-white truncate">{dog_info?.name}</h2>
-          {dog_info?.breed && <p className="text-slate-400 text-sm flex items-center gap-1.5"><Icon icon="mdi:dog" className="w-3.5 h-3.5 text-emerald-400" />{dog_info.breed}</p>}
-          {petAge && <p className="text-slate-400 text-sm flex items-center gap-1.5"><Icon icon="mdi:clock" className="w-3.5 h-3.5 text-orange-400" />{petAge}</p>}
-          {humanYears !== null && <p className="text-slate-400 text-sm flex items-center gap-1.5"><Icon icon={dog_info?.species === 'cat' ? 'mdi:cat' : 'mdi:dog'} className="w-3.5 h-3.5 text-cyan-400" />{humanYears} ({t('home.humanYears')})</p>}
-        </div>
-        <div className="text-right">
-          {currentWeight && (
-            <p className="text-2xl font-bold text-white">{formatWeight(currentWeight.weight_kg)} <span className="text-sm text-slate-500">{getWeightUnitLabel()}</span></p>
+      <div className="p-4 bg-gradient-to-r from-slate-800/80 to-slate-800/40 rounded-2xl border border-slate-700/50">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          {/* Photo */}
+          {dog_info?.photo_url ? (
+            <img
+              src={dog_info.photo_url}
+              alt={dog_info.name}
+              className="w-16 h-16 rounded-2xl object-cover ring-2 ring-slate-600 flex-shrink-0"
+            />
+          ) : (
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center ring-2 ring-slate-600 flex-shrink-0">
+              <Icon icon="mdi:paw" className="w-8 h-8 text-white" />
+            </div>
           )}
-          {dog_info?.birth_date && (() => {
-            const now = new Date();
-            const birth = new Date(dog_info.birth_date);
-            const nextBirthday = new Date(now.getFullYear(), birth.getMonth(), birth.getDate());
-            if (nextBirthday < now && nextBirthday.toDateString() !== now.toDateString()) {
-              nextBirthday.setFullYear(now.getFullYear() + 1);
-            }
-            const diffDays = Math.ceil((nextBirthday.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-            return (
-              <p className="text-xs text-slate-500 mt-1 flex items-center justify-end gap-1">
-                <Icon icon={diffDays === 0 ? 'mdi:party-popper' : 'mdi:cake-variant'} className={`w-3.5 h-3.5 ${diffDays === 0 ? 'text-yellow-400' : 'text-pink-400'}`} />
-                {diffDays === 0 ? t('home.birthdayToday') : t('home.daysUntilBirthday', { days: diffDays })}
-              </p>
-            );
-          })()}
+
+          {/* Pet Info - Full width on mobile, flex-1 on desktop */}
+          <div className="flex-1 w-full sm:w-auto min-w-0">
+            <h2 className="text-xl font-bold text-white mb-1">{dog_info?.name}</h2>
+            <div className="space-y-1">
+              {dog_info?.breed && <p className="text-slate-400 text-xs sm:text-sm flex items-center gap-1.5"><Icon icon="mdi:dog" className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /><span className="break-words">{dog_info.breed}</span></p>}
+              {petAge && <p className="text-slate-400 text-xs sm:text-sm flex items-center gap-1.5"><Icon icon="mdi:clock" className="w-3.5 h-3.5 text-orange-400 flex-shrink-0" /><span className="break-words">{petAge}</span></p>}
+              {humanYears !== null && <p className="text-slate-400 text-xs sm:text-sm flex items-center gap-1.5"><Icon icon={dog_info?.species === 'cat' ? 'mdi:cat' : 'mdi:dog'} className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" /><span className="break-words">{humanYears} ({t('home.humanYears')})</span></p>}
+            </div>
+          </div>
+
+          {/* Stats - Full width on mobile, auto on desktop, centered on mobile */}
+          <div className="w-full sm:w-auto text-center sm:text-right flex-shrink-0">
+            {currentWeight && (
+              <p className="text-2xl font-bold text-white">{formatWeight(currentWeight.weight_kg)} <span className="text-sm text-slate-500">{getWeightUnitLabel()}</span></p>
+            )}
+            {dog_info?.birth_date && (() => {
+              const now = new Date();
+              const birth = new Date(dog_info.birth_date);
+              const nextBirthday = new Date(now.getFullYear(), birth.getMonth(), birth.getDate());
+              if (nextBirthday < now && nextBirthday.toDateString() !== now.toDateString()) {
+                nextBirthday.setFullYear(now.getFullYear() + 1);
+              }
+              const diffDays = Math.ceil((nextBirthday.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+              return (
+                <p className="text-xs text-slate-500 mt-1 flex items-center justify-center sm:justify-end gap-1">
+                  <Icon icon={diffDays === 0 ? 'mdi:party-popper' : 'mdi:cake-variant'} className={`w-3.5 h-3.5 ${diffDays === 0 ? 'text-yellow-400' : 'text-pink-400'}`} />
+                  {diffDays === 0 ? t('home.birthdayToday') : t('home.daysUntilBirthday', { days: diffDays })}
+                </p>
+              );
+            })()}
+          </div>
         </div>
       </div>
 

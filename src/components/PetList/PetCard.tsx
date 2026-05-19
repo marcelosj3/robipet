@@ -45,23 +45,25 @@ export default function PetCard({ pet, onEdit, onDelete, onView }: PetCardProps)
 
         {/* Info */}
         <div className="flex-1 min-w-0">
-          {/* Nombre y badges */}
-          <div className="flex items-center gap-2 mb-1 flex-wrap">
-            <h3 className="font-semibold text-white truncate group-hover:text-blue-400 transition-colors">
+          {/* Nombre y badges - stack on mobile, inline on larger screens */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 mb-1">
+            <h3 className="font-semibold text-white group-hover:text-blue-400 transition-colors">
               {pet.name}
             </h3>
-            <span className={`flex-shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium ${
-              pet.gender === 'male'
-                ? 'bg-blue-500/20 text-blue-400'
-                : 'bg-pink-500/20 text-pink-400'
-            }`}>
-              {pet.gender === 'male' ? t('petList.card.male') : t('petList.card.female')}
-            </span>
-            {pet.neutered ? (
-              <span className="flex-shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium bg-green-500/20 text-green-400">
-                {t('petList.card.neutered')}
+            <div className="flex items-center gap-1.5">
+              <span className={`flex-shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium ${
+                pet.gender === 'male'
+                  ? 'bg-blue-500/20 text-blue-400'
+                  : 'bg-pink-500/20 text-pink-400'
+              }`}>
+                {pet.gender === 'male' ? t('petList.card.male') : t('petList.card.female')}
               </span>
-            ) : null}
+              {pet.neutered ? (
+                <span className="flex-shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium bg-green-500/20 text-green-400">
+                  {t('petList.card.neutered')}
+                </span>
+              ) : null}
+            </div>
           </div>
 
           {/* Raza */}

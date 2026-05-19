@@ -66,9 +66,9 @@ export default function WeightForm({
               value={formData.measurement_date}
               onChange={(e) => handleInputChange('measurement_date', e.target.value)}
               required
-              className="w-full px-4 py-3 pl-11 bg-slate-700/50 border border-slate-600/50 rounded-xl text-white focus:ring-2 focus:ring-cyan-400/50 focus:border-cyan-400/50 transition-all"
+              className="w-full px-4 py-3 pl-8 sm:pl-11 bg-slate-700/50 border border-slate-600/50 rounded-xl text-white focus:ring-2 focus:ring-cyan-400/50 focus:border-cyan-400/50 transition-all max-w-full"
             />
-            <Icon icon="mdi:calendar-today" className="absolute left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Icon icon="mdi:calendar-today" className="absolute left-2 sm:left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
           </div>
         </div>
       </div>
